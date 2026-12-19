@@ -3,7 +3,7 @@ name = "someline"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = "~=3.14.0"
+requires-python = "~=3.15.0"
 dependencies = [
   "build123d~=0.15.0",
   "click~=8.5.0",
@@ -21,4 +21,12 @@ dev = [
 [tool.ruff.lint]
 ignore = [
   "SIM117", # nested `with` blocks are idiomatic for build123d builders
+]
+
+[tool.uv]
+# py-lib3mf, which build123d uses on Linux ARM64 only, has no
+# Python 3.15 wheels yet.
+environments = [
+  "sys_platform != 'linux'",
+  "sys_platform == 'linux' and platform_machine != 'aarch64'",
 ]
