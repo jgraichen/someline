@@ -241,10 +241,9 @@ def make_half_cutout_box(units: int, flip=False) -> b.Part:
             )
             b.fillet(vtouter, radius=7)
 
-            vtinner = (
-                sk.vertices().group_by(b.Axis.X)[1]
-                + sk.vertices().group_by(b.Axis.X)[2]
-            )
+            # Group 1 holds the tangent points of the outer fillets; only
+            # the cutout corners in group 2 get the inner fillet.
+            vtinner = sk.vertices().group_by(b.Axis.X)[2]
             b.fillet(vtinner, radius=2.5)
 
         # Create a standard loft box based on the customized sketch. The
